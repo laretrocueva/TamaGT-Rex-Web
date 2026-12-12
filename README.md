@@ -12,8 +12,3 @@ Versión web instalable (**PWA**) de **TamaGT-Rex by Plodi**, pensada para **iPh
 2. Pulsa el botón **Compartir** (cuadrado con flecha hacia arriba).
 3. Selecciona **«Añadir a la pantalla de inicio»**.
 4. ¡Listo! Se abrirá a pantalla completa con el icono del T-Rex, guardará tu progreso localmente y funcionará **sin internet**.
-
-## 🌐 Publicación en GitHub Pages
-1. Crea un repositorio público nuevo en GitHub (por ejemplo `TamaGT-Rex-Web`).
-2. Sube todo el contenido de esta carpeta (`index.html`, `manifest.json`, `sw.js`, `.nojekyll`, `style.css`, `app.js`, `games.js`, `audio.js`, `data.js`, `icons/`).
-3. Entra en **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`** y pulsa **Save**.
