@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TamaGT-Rex" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <title>TamaGT-Rex by Plodi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="left-pane">
+      <header class="top-header">
+        <div class="title-row">
+          <div class="brand">🦖 <span id="hdr-title">TAMAGTREX</span></div>
+          <div class="badges">
+            <span id="hdr-coins" class="pill pill-gold">0 🪙</span>
+            <span id="hdr-lv" class="pill">Nv.1</span>
+          </div>
+        </div>
+        <div class="bars-grid">
+          <div class="bar-item">
+            <div class="bar-lbl"><span>🍖 Comida</span><span id="lbl-food">100%</span></div>
+            <div class="bar-track"><div id="bar-food" class="bar-fill food"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-lbl"><span>🛁 Higiene</span><span id="lbl-hig">100%</span></div>
+            <div class="bar-track"><div id="bar-hig" class="bar-fill hig"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-lbl"><span>⭐ XP</span><span id="lbl-xp">0/240</span></div>
+            <div class="bar-track"><div id="bar-xp" class="bar-fill xp"></div></div>
+          </div>
+        </div>
+        <div id="hdr-status-line" class="status-line">Huevo Tamagotchi · Logros: 0/530</div>
+      </header>
+
+      <section class="habitat-card">
+        <div id="speech-bubble" class="speech-bubble hidden"></div>
+        <canvas id="pet-canvas" width="320" height="148"></canvas>
+        <div class="habitat-actions">
+          <button class="act-btn" onclick="App.feedQuick()">🍖 Comer</button>
+          <button class="act-btn" onclick="App.washDino()">🛁 Bañar</button>
+          <button class="act-btn" onclick="App.brushDino()">🪥 Cepillar</button>
+          <button class="act-btn" onclick="App.mudBath()">🌋 Barro</button>
+          <button class="act-btn" onclick="App.cleanPoops()">🧹 Limpiar</button>
+        </div>
+        <div id="active-mission-bar" class="mission-banner hidden"></div>
+      </section>
+    </div>
+
+    <div class="right-pane">
+      <nav id="tab-bar" class="tab-bar"></nav>
+      <main id="panel-content" class="panel-content"></main>
+    </div>
+  </div>
+
+  <!-- Game / Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modal-title" class="modal-title"></span>
+        <button class="modal-close" onclick="App.closeModal()">✖</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="toast-box" class="toast-box hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

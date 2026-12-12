@@ -1,0 +1,25 @@
+{
+  "name": "TamaGT-Rex by Plodi",
+  "short_name": "TamaGT-Rex",
+  "description": "Mascota virtual pixel-art T-Rex, 530 logros, 50 capítulos de Historia, Mazmorras, Raids, Modo Duelo y 14 minijuegos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d0a",
+  "theme_color": "#090d0a",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
