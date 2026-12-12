@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-  <title>TamaGT-Rex by Plodi</title>
+  <title>TamaGT-Rex V2.1.0 by Plodi</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,7 +18,7 @@
     <div class="left-pane">
       <header class="top-header">
         <div class="title-row">
-          <div class="brand">🦖 <span id="hdr-title">TAMAGTREX</span></div>
+          <div class="brand"><img id="hdr-logo" class="px-icon" width="22" height="22" alt="" /><span id="hdr-title">TAMAGTREX</span> <span class="ver-badge">V2.1.0</span></div>
           <div class="badges">
             <span id="hdr-coins" class="pill pill-gold">0 🪙</span>
             <span id="hdr-lv" class="pill">Nv.1</span>
@@ -34,7 +34,15 @@
             <div class="bar-track"><div id="bar-hig" class="bar-fill hig"></div></div>
           </div>
           <div class="bar-item">
-            <div class="bar-lbl"><span>⭐ XP</span><span id="lbl-xp">0/240</span></div>
+            <div class="bar-lbl"><span>😊 Ánimo</span><span id="lbl-mood">70%</span></div>
+            <div class="bar-track"><div id="bar-mood" class="bar-fill mood"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-lbl"><span>💚 Cariño</span><span id="lbl-love">65%</span></div>
+            <div class="bar-track"><div id="bar-love" class="bar-fill love"></div></div>
+          </div>
+          <div class="bar-item bar-xp-wide">
+            <div class="bar-lbl"><span>⭐ Experiencia</span><span id="lbl-xp">0/240</span></div>
             <div class="bar-track"><div id="bar-xp" class="bar-fill xp"></div></div>
           </div>
         </div>
@@ -46,10 +54,13 @@
         <canvas id="pet-canvas" width="320" height="148"></canvas>
         <div class="habitat-actions">
           <button class="act-btn" onclick="App.feedQuick()">🍖 Comer</button>
-          <button class="act-btn" onclick="App.washDino()">🛁 Bañar</button>
+          <button class="act-btn" onclick="App.startShower()">🧼 Ducha</button>
           <button class="act-btn" onclick="App.brushDino()">🪥 Cepillar</button>
           <button class="act-btn" onclick="App.mudBath()">🌋 Barro</button>
           <button class="act-btn" onclick="App.cleanPoops()">🧹 Limpiar</button>
+          <button class="act-btn" onclick="App.throwToy('hueso')">🦴 Hueso</button>
+          <button class="act-btn" onclick="App.throwToy('pelota')">⚽ Pelota</button>
+          <button class="act-btn" onclick="App.triggerSurprise()">☄ Sorpresa</button>
         </div>
         <div id="active-mission-bar" class="mission-banner hidden"></div>
       </section>
@@ -61,7 +72,7 @@
     </div>
   </div>
 
-  <!-- Game / Modal Overlay -->
+  <!-- Game / RPG Modal Overlay -->
   <div id="modal-overlay" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -76,8 +87,11 @@
   <div id="toast-box" class="toast-box hidden"></div>
 
   <script src="data.js"></script>
+  <script src="pixelart.js"></script>
+  <script src="rpg_data.js"></script>
   <script src="audio.js"></script>
   <script src="games.js"></script>
+  <script src="rpg.js"></script>
   <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

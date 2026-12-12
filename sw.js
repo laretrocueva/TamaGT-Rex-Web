@@ -1,11 +1,14 @@
-const CACHE_NAME = 'tamagtrex-web-v1';
+const CACHE_NAME = 'tamagtrex-web-v210';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './audio.js',
   './data.js',
+  './pixelart.js',
+  './rpg_data.js',
   './games.js',
+  './rpg.js',
   './app.js',
   './manifest.json',
   './icons/apple-touch-icon.png',

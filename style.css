@@ -23,9 +23,7 @@ html, body {
 
 #app {
   display: flex; flex-direction: column;
-  height: 100vh; height: 100dvh; width: 100%; max-width: 720px; margin: 0 auto;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  height: 100vh; width: 100%; max-width: 720px; margin: 0 auto;
 }
 .left-pane { display: flex; flex-direction: column; flex-shrink: 0; }
 .right-pane { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -40,7 +38,8 @@ html, body {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 6px;
 }
-.brand { font-weight: 800; font-size: 16px; color: var(--acc); letter-spacing: 0.5px; }
+.brand { font-weight: 800; font-size: 16px; color: var(--acc); letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+.ver-badge { font-size: 10px; background: var(--bg3); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; color: var(--fg); }
 .badges { display: flex; gap: 6px; align-items: center; }
 .pill {
   background: var(--bg3); border: 1px solid var(--border);
@@ -49,13 +48,16 @@ html, body {
 }
 .pill-gold { color: var(--gold); border-color: #4a3b1f; }
 
-.bars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 8px; }
+.bar-xp-wide { grid-column: 1 / -1; }
 .bar-item { display: flex; flex-direction: column; gap: 2px; }
 .bar-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--dim); font-weight: 600; }
 .bar-track { height: 7px; background: #070b08; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
 .bar-fill { height: 100%; transition: width 0.25s ease; }
 .bar-fill.food { background: #e8a245; }
 .bar-fill.hig { background: #4fd4ff; }
+.bar-fill.mood { background: #ffd24c; }
+.bar-fill.love { background: #ff6ad5; }
 .bar-fill.xp { background: var(--acc); }
 
 .status-line {
@@ -86,12 +88,12 @@ html, body {
   pointer-events: none;
 }
 .habitat-actions {
-  display: flex; gap: 5px; margin-top: 6px; width: 100%; justify-content: center; flex-wrap: nowrap;
+  display: flex; gap: 4px; margin-top: 6px; width: 100%; justify-content: center; flex-wrap: wrap;
 }
 .act-btn {
-  flex: 1; background: var(--bg3); color: var(--fg);
+  flex: 1 1 22%; background: var(--bg3); color: var(--fg);
   border: 1px solid var(--border); border-radius: 8px;
-  padding: 6px 2px; font-size: 11px; font-weight: 700;
+  padding: 5px 2px; font-size: 11px; font-weight: 700;
   cursor: pointer; white-space: nowrap;
 }
 .act-btn:active { background: var(--acc2); color: #041208; }
@@ -244,6 +246,52 @@ html, body {
   color: var(--acc); font-size: 12px;
 }
 
+/* Pixel Art Icons, Cards, Album, Themes & RPG Controls */
+.px-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.card-flex { display: flex; gap: 10px; align-items: flex-start; }
+.card-icon-wrap {
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-body { flex: 1; min-width: 0; }
+.mat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0; }
+.mat-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 7px; font-size: 11px;
+}
+.album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+.album-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 7px 5px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.album-card.got { border-width: 2px; }
+.album-card.locked { opacity: 0.6; }
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.theme-btn {
+  border: none; border-radius: 7px; padding: 7px 4px;
+  font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.rpg-canvas {
+  width: 100%; max-width: 480px; height: auto;
+  image-rendering: pixelated;
+  border: 2px solid var(--border); border-radius: 8px;
+  display: block; margin: 0 auto 6px; background: #050806;
+}
+.rpg-controls { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.rpg-controls .dpad { margin: 0; grid-template-columns: repeat(3, 44px); gap: 4px; }
+.rpg-controls .dpad button { height: 40px; font-size: 16px; }
+
 /* Tablet & Wide Landscape Responsive Mode (>= 760px) */
 @media (min-width: 760px) {
   #app {
@@ -273,4 +321,6 @@ html, body {
   .panel-content { padding: 14px 16px 32px; }
   .modal-box { max-width: 660px; }
   .quien-grid { grid-template-columns: repeat(4, 1fr); }
+  .album-grid { grid-template-columns: repeat(4, 1fr); }
+  .mat-grid { grid-template-columns: repeat(3, 1fr); }
 }

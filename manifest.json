@@ -1,7 +1,7 @@
 {
-  "name": "TamaGT-Rex by Plodi",
+  "name": "TamaGT-Rex V2.1.0 by Plodi",
   "short_name": "TamaGT-Rex",
-  "description": "Mascota virtual pixel-art T-Rex, 530 logros, 50 capítulos de Historia, Mazmorras, Raids, Modo Duelo y 14 minijuegos.",
+  "description": "Mascota virtual pixel-art T-Rex V2.1.0: 4 RPGs completos, 16 temas, álbum pixel art, 530 logros, 50 capítulos de Historia, Duelo y 14 minijuegos.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
